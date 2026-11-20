@@ -48,7 +48,13 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 - The development stale-edit/recovery check passed on November 20: tab 1 saved
   disposable meal A; tab 2, left stale, rejected meal B with the expected
   conflict message; **Discard draft and refresh** then
-  showed A in the slot. The remaining owner-session checks are still pending.
+  showed A in the slot.
+- The development grocery continuity check passed on November 20: the meal's
+  Hotdog ingredient appeared as a grocery row with quantity 1 and unit Unit;
+  Seth marked it acquired in tab 1 and confirmed the acquired state remained
+  after refreshing tab 2. This is owner-reported cross-tab verification.
+  Export, confirmed clear, sign-out/expiry, and development demo continuity
+  remain pending.
 
 ## Candidate and observed state
 
@@ -76,8 +82,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   grocery continuity, export, confirmed clear, sign-out/expiry, and
-   public-demo continuity. Preserve existing planner data before a clear;
+   export, confirmed clear, sign-out/expiry, and public-demo continuity.
+   Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
    and misdirected-tap behavior in a focused follow-up before production.
