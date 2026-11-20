@@ -53,8 +53,12 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   Hotdog ingredient appeared as a grocery row with quantity 1 and unit Unit;
   Seth marked it acquired in tab 1 and confirmed the acquired state remained
   after refreshing tab 2. This is owner-reported cross-tab verification.
-  Export, confirmed clear, sign-out/expiry, and development demo continuity
-  remain pending.
+- The development export check passed on November 20: Seth tapped **Export**
+  in tab 2 and confirmed that the JSON file downloaded. Its contents and
+  restorability were not independently inspected; the app has no user-facing
+  import. The test planner data has not been cleared.
+- Confirmed clear, sign-out/expiry, and development demo continuity remain
+  pending.
 
 ## Candidate and observed state
 
@@ -82,7 +86,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   export, confirmed clear, sign-out/expiry, and public-demo continuity.
+   confirmed clear, sign-out/expiry, and public-demo continuity.
    Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
