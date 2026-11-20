@@ -38,9 +38,17 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   signed in successfully and reported that the earlier meal-name focus error
   did not recur. He also reported a distinct mobile usability problem: the
   Add Meal drawer is largely obscured by the keyboard, making lower form fields
-  difficult to use. This remains open for follow-up; do not treat the earlier
-  keyboard-fix pass as covering it. Seth asked to defer investigation until
-  after the current owner-session checks. Stale-edit recovery is in progress.
+  difficult to use. In a later edit of the saved test meal, focusing the name
+  moved the form above the keyboard, but a short upward scroll triggered the
+  discard-changes prompt as though he had dragged the drawer closed; tapping
+  **Add ingredient** focused the Instructions field instead. These are
+  owner-reported mobile interactions, not yet reproduced by the agent. They
+  remain open for a separate focused UI session; do not treat the earlier
+  keyboard-fix pass as covering them.
+- The development stale-edit/recovery check passed on November 20: tab 1 saved
+  disposable meal A; tab 2, left stale, rejected meal B with the expected
+  conflict message; **Discard draft and refresh** then
+  showed A in the slot. The remaining owner-session checks are still pending.
 
 ## Candidate and observed state
 
@@ -67,10 +75,12 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 2. Agree on a production-capable email delivery arrangement and any cost **before**
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
-3. With Seth, finish the still-unrun real-session checks in development: stale
-   edit/recovery, grocery continuity, export, confirmed clear, sign-out/expiry,
-   and public-demo continuity. Preserve existing planner data before a clear;
+3. With Seth, finish the still-unrun real-session checks in development:
+   grocery continuity, export, confirmed clear, sign-out/expiry, and
+   public-demo continuity. Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
+   Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
+   and misdirected-tap behavior in a focused follow-up before production.
 4. Verify the exact production migration target and schema, create a restricted
    pooled runtime role with only private-schema DML, and keep the DDL/unpooled
    credential outside app runtime. Confirm `private_planner` is not exposed via
