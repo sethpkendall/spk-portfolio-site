@@ -15,7 +15,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   demo, broken styling on the demo link, and `/auth/sign-in` unavailable. The
   private sign-in unavailability is expected until preview runtime variables
   are configured; it is not a completed login check. Homepage and post QA
-  were not reported. A later Chrome-on-Android screenshot shows the keyboard
+  had not yet been reported. A later Chrome-on-Android screenshot shows the keyboard
   open with the Add Meal drawer compressed into a shallow white strip, its
   title clipped, and the meal-name field partly covered. This corroborated the
   reproduced drawer collapse before the fix was deployed. Seth suspected the
@@ -28,14 +28,19 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   Seth authorized a preview-only update. The clean feature branch was pushed
   at `6cb6589`; Vercel reported the deployment complete. Seth then retried
   Add Meal with the Android keyboard open and reported **“It's fixed.”** This
-  verifies that specific on-device preview failure, not the other preview QA
-  items or the private sign-in flow. No production action was taken.
+  verifies that specific on-device preview failure. Seth subsequently reported
+  that the preview homepage, posts, demo-link styling, and public-demo
+  continuity all pass. These are owner-reported rendered-page checks; the agent
+  could not inspect the authenticated preview directly. They do not verify the
+  private sign-in flow or the unrun development real-session checks. No
+  production action was taken.
 
 ## Candidate and observed state
 
 | Area | Result |
 | --- | --- |
 | Git | Feature branch preview was updated at `6cb6589`; remote `main` was last rechecked at `276e928` and was not changed. The full branch includes OpenSpec setup, the Next.js upgrade, planner code/tests, and operational documentation. Recheck the current three-dot diff before publication. PR state remains unverified because GitHub API access is unavailable in this session. |
+| Preview QA | Seth verified the Android Add Meal keyboard fix, homepage, posts, demo-link styling, and public-demo continuity on the authenticated feature-branch preview. Private owner-session flows remain unverified there because preview runtime variables are not configured. |
 | Public site | `https://sethpkendall.com/` and `/showcase/meal-planner` return 200 from Vercel; `www` redirects to the canonical host. `/meal-planner` and `/auth/sign-in` still return 404. Seth identified the existing Vercel project as [`seth-kendalls-projects/spk-portfolio-site`](https://vercel.com/seth-kendalls-projects/spk-portfolio-site) and confirmed that pushing the feature branch creates a preview and pushing `main` redeploys production. The private project URL is not independently readable with current credentials, so project ID, connected-repository settings, build/runtime settings, and rollback controls remain uninspected. |
 | Vercel variables | Seth's November 19 screenshot shows `CONTENTFUL_CMA_TOKEN`, `CONTENTFUL_ACCESS_TOKEN`, and `CONTENTFUL_SPACE_ID` marked “All Environments,” plus a first variable whose displayed name is truncated to `CONTENTFUL_P…CCESS_TOKEN` (likely the preview access token, but not verified). It exposes no values. The planner runtime names, `CONTENTFUL_PREVIEW_SECRET`, and `CONTENTFUL_REVALIDATE_SECRET` are not shown; the screenshot does not establish whether they are absent elsewhere. The CMA token is for content management, not the runtime delivery token used by the site build. |
 | Neon | Read-only scoped API confirmed project `red-butterfly-13807271` (`Meal-planner`, AWS Ohio, PostgreSQL 18). Default `production` is `br-gentle-rain-berb08uc`; `private-planner-dev` is child `br-fragrant-base-bev6mh1o`. Production Auth uses `https://ep-calm-queen-bexyouy8.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth`, has no trusted domains, uses shared email delivery, and has only `neondb_owner` in the role list. The prior development migration and live checks did not touch production; production schema presence was not queried in this check. |
@@ -68,8 +73,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 
 1. Freeze and review the exact PR diff from the candidate commit against
    refreshed `main`. The preview branch has been pushed at `6cb6589`, and Seth
-   verified the mobile keyboard fix there. Review Vercel's build and have a
-   logged-in tester inspect homepage/posts/demo and the demo-link styling. With
+   verified the mobile keyboard fix, homepage/posts, public demo, and demo-link
+   styling there. Review Vercel's build. With
    no planner runtime variables the private route should show its unavailable
    state, not an owner session. Do not mix sibling worktrees or assume the
    branch is a narrow code-only diff.
