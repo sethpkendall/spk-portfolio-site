@@ -1,11 +1,11 @@
 # Private meal planner — release readiness
 
-Checked November 19, 2026 (UTC). This is a preparation record, **not deployment
+Checked November 20, 2026 (UTC). This is a preparation record, **not deployment
 approval**. Recheck mutable provider settings immediately before an approved
 release. The accepted implementation and archived OpenSpec change remain closed;
 see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 
-## Preview QA checkpoint — November 19
+## Preview QA checkpoint — November 19–20
 
 - Seth approved a preview-only push of `work/private-meal-planner-neon` at
   `aaa8942`. That exact ref was pushed; Vercel reported a successful deployment.
@@ -17,22 +17,25 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   are configured; it is not a completed login check. Homepage and post QA
   were not reported. A later Chrome-on-Android screenshot shows the keyboard
   open with the Add Meal drawer compressed into a shallow white strip, its
-  title clipped, and the meal-name field partly covered. This corroborates the
-  reproduced drawer collapse; it is not a retest of the unpublished fix. Seth
-  suspects the issue might disappear on deployment to `main`, but that remains
-  an untested possibility, not a reason to skip preview or on-device QA.
+  title clipped, and the meal-name field partly covered. This corroborated the
+  reproduced drawer collapse before the fix was deployed. Seth suspected the
+  issue might disappear on deployment to `main`; no production deployment was
+  needed to test that possibility.
 - Local follow-up `fb97b20` removes Vaul's `fixed` setting from the mobile
   meal sheets, which otherwise cumulatively shrank the drawer during staged
   keyboard viewport changes, and gives demo links a visible violet underline.
-  Mobile browser regressions and TypeScript passed locally. The fix has **not**
-  been pushed or checked on the protected Vercel preview. A new preview-only
-  push needs separate authorization; no production action is implied.
+  Mobile browser regressions and TypeScript passed locally. On November 20,
+  Seth authorized a preview-only update. The clean feature branch was pushed
+  at `6cb6589`; Vercel reported the deployment complete. Seth then retried
+  Add Meal with the Android keyboard open and reported **“It's fixed.”** This
+  verifies that specific on-device preview failure, not the other preview QA
+  items or the private sign-in flow. No production action was taken.
 
 ## Candidate and observed state
 
 | Area | Result |
 | --- | --- |
-| Git | Feature branch was pushed only at `aaa8942` for a Vercel preview; local follow-up `fb97b20` is unpublished. Remote `main` was last rechecked at `276e928`. The full branch includes OpenSpec setup, the Next.js upgrade, planner code/tests, and operational documentation. Recheck the current three-dot diff before publication. PR state remains unverified because GitHub API access is unavailable in this session. |
+| Git | Feature branch preview was updated at `6cb6589`; remote `main` was last rechecked at `276e928` and was not changed. The full branch includes OpenSpec setup, the Next.js upgrade, planner code/tests, and operational documentation. Recheck the current three-dot diff before publication. PR state remains unverified because GitHub API access is unavailable in this session. |
 | Public site | `https://sethpkendall.com/` and `/showcase/meal-planner` return 200 from Vercel; `www` redirects to the canonical host. `/meal-planner` and `/auth/sign-in` still return 404. Seth identified the existing Vercel project as [`seth-kendalls-projects/spk-portfolio-site`](https://vercel.com/seth-kendalls-projects/spk-portfolio-site) and confirmed that pushing the feature branch creates a preview and pushing `main` redeploys production. The private project URL is not independently readable with current credentials, so project ID, connected-repository settings, build/runtime settings, and rollback controls remain uninspected. |
 | Vercel variables | Seth's November 19 screenshot shows `CONTENTFUL_CMA_TOKEN`, `CONTENTFUL_ACCESS_TOKEN`, and `CONTENTFUL_SPACE_ID` marked “All Environments,” plus a first variable whose displayed name is truncated to `CONTENTFUL_P…CCESS_TOKEN` (likely the preview access token, but not verified). It exposes no values. The planner runtime names, `CONTENTFUL_PREVIEW_SECRET`, and `CONTENTFUL_REVALIDATE_SECRET` are not shown; the screenshot does not establish whether they are absent elsewhere. The CMA token is for content management, not the runtime delivery token used by the site build. |
 | Neon | Read-only scoped API confirmed project `red-butterfly-13807271` (`Meal-planner`, AWS Ohio, PostgreSQL 18). Default `production` is `br-gentle-rain-berb08uc`; `private-planner-dev` is child `br-fragrant-base-bev6mh1o`. Production Auth uses `https://ep-calm-queen-bexyouy8.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth`, has no trusted domains, uses shared email delivery, and has only `neondb_owner` in the role list. The prior development migration and live checks did not touch production; production schema presence was not queried in this check. |
@@ -64,10 +67,9 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 ## Proposed execution sequence — requires separate explicit confirmation
 
 1. Freeze and review the exact PR diff from the candidate commit against
-   refreshed `main`. After a new explicit preview-push approval, push only
-   `work/private-meal-planner-neon` to the repository origin; this updates the
-   Vercel preview, not production. Review Vercel's build and have a logged-in
-   tester inspect homepage/posts/demo and the mobile keyboard/link fixes. With
+   refreshed `main`. The preview branch has been pushed at `6cb6589`, and Seth
+   verified the mobile keyboard fix there. Review Vercel's build and have a
+   logged-in tester inspect homepage/posts/demo and the demo-link styling. With
    no planner runtime variables the private route should show its unavailable
    state, not an owner session. Do not mix sibling worktrees or assume the
    branch is a narrow code-only diff.
@@ -97,10 +99,9 @@ verifying the project-specific rollback mechanism. This rolls back code, **not**
 database writes, email configuration, or owner data. Any database restoration is
 a separate reviewed operation. Do not use the fixture build as a rollback artifact.
 
-No additional push, production migration, production configuration change, or
-production deployment was made for this checkpoint. A further preview-branch
-push can be approved separately from production work. The eventual production
-approval request must
-name the Vercel project and exact Git/deployment actions, production branch,
+No production push, migration, configuration change, or deployment was made for
+this checkpoint. A further preview-branch push can be approved separately from
+production work. The eventual production approval request must name the Vercel
+project and exact Git/deployment actions, production branch,
 email solution, test status, remaining issues, and rollback target; this record
 alone is not that approval.
