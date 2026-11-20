@@ -34,6 +34,13 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   could not inspect the authenticated preview directly. They do not verify the
   private sign-in flow or the unrun development real-session checks. No
   production action was taken.
+- During the November 20 private development-portal owner-session check, Seth
+  signed in successfully and reported that the earlier meal-name focus error
+  did not recur. He also reported a distinct mobile usability problem: the
+  Add Meal drawer is largely obscured by the keyboard, making lower form fields
+  difficult to use. This remains open for follow-up; do not treat the earlier
+  keyboard-fix pass as covering it. Seth asked to defer investigation until
+  after the current owner-session checks. Stale-edit recovery is in progress.
 
 ## Candidate and observed state
 
