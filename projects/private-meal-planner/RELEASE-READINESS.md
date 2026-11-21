@@ -67,6 +67,9 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   it only when sign-out actually reports an error. The refreshed view also
   exposed a full-width hover underline on **Sign in** from global link CSS;
   a follow-up local fix scopes its underline and focus outline to the text.
+- Seth confirmed on November 21 that the local preview reopened and the
+  sign-in link styling fix looked good on his device. This is owner-reported
+  visual acceptance of the local fix, not a deployed-preview check.
 - Confirmed clear, expiry, and development demo continuity remain pending.
 
 ## Candidate and observed state
