@@ -76,7 +76,11 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   transient page is visually jarring. A local fix now shows only **Signing
   out…** during that request; successful navigation and failed-sign-out retry
   behavior are unchanged. On-device visual retest remains pending.
-- Confirmed clear, expiry, and development demo continuity remain pending.
+- On November 21, Seth opened the browser-local demo from the signed-out flow
+  and confirmed it works with his previous local data still present. This is
+  owner-reported development demo-continuity verification; no demo or private
+  planner records were changed by this check.
+- Confirmed clear and expiry remain pending.
 
 ## Candidate and observed state
 
@@ -104,8 +108,9 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   confirmed clear, expiry, and public-demo continuity. Cross-tab private-view
-   clearing and the fresh-load signed-out state have already passed.
+   confirmed clear, expiry, and on-device retest of the neutral sign-out
+   transition. Cross-tab private-view clearing, the fresh-load signed-out
+   state, and local demo continuity have already passed.
    Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,

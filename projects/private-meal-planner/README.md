@@ -149,10 +149,11 @@ claim of testing two physical devices. The change was archived on November 19,
 2026, with both capabilities synchronized into the main specifications.
 See VERIFICATION.md for evidence.
 
-Before deployment: complete the remaining live owner-session checks for stale
-edits, grocery continuity, sign-out/session expiry, export, confirmed clear and
-demo continuity; configure production SMTP and server-only Vercel env; review
-the framework upgrade and run a CMS-configured build. Existing automated checks
+Before deployment, use [RELEASE-READINESS.md](RELEASE-READINESS.md) for the
+current live-check status. Confirmed clear and expiry remain open; the neutral
+sign-out transition and separate mobile drawer defects also need on-device
+follow-up. Configure production SMTP and server-only Vercel env, review the
+framework upgrade, and run a CMS-configured build. Existing automated checks
 do not substitute for unrun live checks. Push, production migration, and
-deployment require their separately authorized steps. The completed local branch
-is ready for review; archiving does not imply production readiness or deployment.
+deployment require their separately authorized steps. Archiving does not imply
+production readiness or deployment.
