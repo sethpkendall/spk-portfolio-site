@@ -113,7 +113,7 @@ export default function SignIn({ configured }: { configured: boolean }) {
           )}
         </form>
       )}
-      <Link href="/showcase/meal-planner" className="private-demo-link block text-sm">
+      <Link href="/showcase/meal-planner" className="private-demo-link block w-fit text-sm">
         Use the local demo without signing in
       </Link>
     </main>

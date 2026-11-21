@@ -335,7 +335,7 @@ export default function PrivatePlanner() {
         <h1 className="text-2xl font-semibold">Private meal planner</h1>
         <p>Sign in with the owner's verified email to view this plan.</p>
         {feedback}
-        <Link className="block underline" href="/auth/sign-in">
+        <Link className="private-auth-link block w-fit" href="/auth/sign-in">
           Sign in
         </Link>
         {error && (
@@ -343,7 +343,7 @@ export default function PrivatePlanner() {
             Retry sign-out
           </Button>
         )}
-        <Link className="private-demo-link block" href="/showcase/meal-planner">
+        <Link className="private-demo-link block w-fit" href="/showcase/meal-planner">
           Open local demo
         </Link>
       </main>

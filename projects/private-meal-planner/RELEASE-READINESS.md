@@ -58,13 +58,16 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   restorability were not independently inspected; the app has no user-facing
   import. The test planner data has not been cleared.
 - On November 21, Seth signed out in tab 2 and observed tab 1 replace its
-  private planner with the sign-in view without a refresh. This is owner-
-  reported cross-tab clearing; a fresh server-denial check is still pending.
+  private planner with the sign-in view without a refresh. After he refreshed
+  tab 1, it still displayed the sign-in view and no private plan. These are
+  owner-reported cross-tab clearing and fresh-load sign-out checks; the HTTP
+  response was not independently captured.
   The unconditional **Retry sign-out** button on the cleared tab was a UI
   defect, not evidence of a sign-out failure; the local branch now displays
-  it only when sign-out actually reports an error.
-- Confirmed clear, fresh server denial after sign-out, expiry, and development
-  demo continuity remain pending.
+  it only when sign-out actually reports an error. The refreshed view also
+  exposed a full-width hover underline on **Sign in** from global link CSS;
+  a follow-up local fix scopes its underline and focus outline to the text.
+- Confirmed clear, expiry, and development demo continuity remain pending.
 
 ## Candidate and observed state
 
@@ -92,8 +95,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   confirmed clear, fresh server denial after sign-out, expiry, and public-demo
-   continuity. Cross-tab private-view clearing has already passed.
+   confirmed clear, expiry, and public-demo continuity. Cross-tab private-view
+   clearing and the fresh-load signed-out state have already passed.
    Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
