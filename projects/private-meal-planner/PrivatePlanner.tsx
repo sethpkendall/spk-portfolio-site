@@ -338,9 +338,11 @@ export default function PrivatePlanner() {
         <Link className="block underline" href="/auth/sign-in">
           Sign in
         </Link>
-        <Button variant="outline" onClick={signOut}>
-          Retry sign-out
-        </Button>
+        {error && (
+          <Button variant="outline" onClick={signOut}>
+            Retry sign-out
+          </Button>
+        )}
         <Link className="private-demo-link block" href="/showcase/meal-planner">
           Open local demo
         </Link>

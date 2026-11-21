@@ -57,8 +57,14 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   in tab 2 and confirmed that the JSON file downloaded. Its contents and
   restorability were not independently inspected; the app has no user-facing
   import. The test planner data has not been cleared.
-- Confirmed clear, sign-out/expiry, and development demo continuity remain
-  pending.
+- On November 21, Seth signed out in tab 2 and observed tab 1 replace its
+  private planner with the sign-in view without a refresh. This is owner-
+  reported cross-tab clearing; a fresh server-denial check is still pending.
+  The unconditional **Retry sign-out** button on the cleared tab was a UI
+  defect, not evidence of a sign-out failure; the local branch now displays
+  it only when sign-out actually reports an error.
+- Confirmed clear, fresh server denial after sign-out, expiry, and development
+  demo continuity remain pending.
 
 ## Candidate and observed state
 
@@ -86,7 +92,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   confirmed clear, sign-out/expiry, and public-demo continuity.
+   confirmed clear, fresh server denial after sign-out, expiry, and public-demo
+   continuity. Cross-tab private-view clearing has already passed.
    Preserve existing planner data before a clear;
    use disposable data where possible. Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,

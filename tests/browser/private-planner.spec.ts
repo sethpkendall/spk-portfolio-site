@@ -291,6 +291,9 @@ test("sign-out clears other tabs and ignores an outstanding mutation response", 
   await expect(
     page.getByRole("link", { name: "Sign in", exact: true }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Retry sign-out" }),
+  ).toHaveCount(0);
   await page.waitForTimeout(1200);
   await expect(
     page.getByRole("heading", { name: "Do not restore me", exact: true }),
