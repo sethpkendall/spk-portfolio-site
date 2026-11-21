@@ -70,6 +70,12 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 - Seth confirmed on November 21 that the local preview reopened and the
   sign-in link styling fix looked good on his device. This is owner-reported
   visual acceptance of the local fix, not a deployed-preview check.
+- Seth then observed that the initiating tab briefly showed the signed-out
+  fallback before navigating to the email sign-in screen. This is the expected
+  immediate private-data clear followed by confirmed server sign-out, but the
+  transient page is visually jarring. A local fix now shows only **Signing
+  out…** during that request; successful navigation and failed-sign-out retry
+  behavior are unchanged. On-device visual retest remains pending.
 - Confirmed clear, expiry, and development demo continuity remain pending.
 
 ## Candidate and observed state

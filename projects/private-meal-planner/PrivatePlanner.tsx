@@ -55,6 +55,7 @@ export default function PrivatePlanner() {
   const [loading, setLoading] = useState(true);
   const [online, setOnline] = useState(true);
   const [signedOut, setSignedOut] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [needsRefresh, setNeedsRefresh] = useState(false);
@@ -78,6 +79,7 @@ export default function PrivatePlanner() {
     setNotice("");
     setError("");
     setSignedOut(true);
+    setSigningOut(false);
     setLoading(false);
     setBusy(false);
     setNeedsRefresh(false);
@@ -202,12 +204,14 @@ export default function PrivatePlanner() {
   }
   async function signOut() {
     clearPrivateView();
+    setSigningOut(true);
     channel.current?.postMessage("signed-out");
     try {
       const result = await authClient.signOut();
       if (result.error) throw new Error();
       window.location.replace("/auth/sign-in");
     } catch {
+      setSigningOut(false);
       setError(
         "Your private view is cleared, but server sign-out was not confirmed. Reconnect and retry sign-out.",
       );
@@ -333,19 +337,25 @@ export default function PrivatePlanner() {
     return (
       <main className="mx-auto max-w-xl space-y-4 p-6">
         <h1 className="text-2xl font-semibold">Private meal planner</h1>
-        <p>Sign in with the owner's verified email to view this plan.</p>
-        {feedback}
-        <Link className="private-auth-link block w-fit" href="/auth/sign-in">
-          Sign in
-        </Link>
-        {error && (
-          <Button variant="outline" onClick={signOut}>
-            Retry sign-out
-          </Button>
+        {signingOut ? (
+          <p role="status">Signing out…</p>
+        ) : (
+          <>
+            <p>Sign in with the owner's verified email to view this plan.</p>
+            {feedback}
+            <Link className="private-auth-link block w-fit" href="/auth/sign-in">
+              Sign in
+            </Link>
+            {error && (
+              <Button variant="outline" onClick={signOut}>
+                Retry sign-out
+              </Button>
+            )}
+            <Link className="private-demo-link block w-fit" href="/showcase/meal-planner">
+              Open local demo
+            </Link>
+          </>
         )}
-        <Link className="private-demo-link block w-fit" href="/showcase/meal-planner">
-          Open local demo
-        </Link>
       </main>
     );
 
