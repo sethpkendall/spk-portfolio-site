@@ -63,3 +63,14 @@ The system SHALL make punch state and actions understandable without animation, 
 #### Scenario: Keyboard and reduced motion
 - **WHEN** a keyboard user with reduced motion enabled punches a slot
 - **THEN** the action works, an accessible state change is exposed, and no essential feedback depends on animation
+
+### Requirement: Delightful physical-card interaction
+The system SHALL give the card-first interface deliberate visual polish and smooth, physical-card-inspired transitions for handling and punching cards. A successful punch SHALL play a brief punch sound effect when sound is enabled. Feedback SHALL be immediate, pleasant on repeated use, and not delay the next action. The system SHALL offer a sound on/off control and SHALL start silently until the user interacts with the page.
+
+#### Scenario: Punch with sound enabled
+- **WHEN** a user punches an open slot with sound enabled
+- **THEN** the card shows a satisfying punch transition, plays one brief punch sound, and remains ready for another action
+
+#### Scenario: Quiet or reduced-motion use
+- **WHEN** sound is disabled or reduced motion is requested
+- **THEN** the punch remains visually clear and accessible without sound or substantial motion

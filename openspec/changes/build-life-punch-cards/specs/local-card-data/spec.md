@@ -38,9 +38,24 @@ The system SHALL validate a selected backup before import, show a summary of wha
 - **WHEN** a user selects an invalid or unsupported backup
 - **THEN** the app explains the problem and preserves existing records
 
-### Requirement: Isolate new data from Goal-Keeper
-The system SHALL leave existing Goal-Keeper data untouched and SHALL NOT silently migrate or delete it.
+### Requirement: Seed an illustrative public showcase
+On first visit to an empty punch-card database, the system SHALL seed clearly labeled example cards, an example challenge, punches, and prize progress that demonstrate its designed use. It SHALL show a prominent banner offering to start with the visitor's own data. Starting their own card SHALL replace only the example data and SHALL NOT erase visitor-created records. Subsequent visits with personal records SHALL NOT reseed the example.
 
-#### Scenario: Open the new app
-- **WHEN** a browser with existing Goal-Keeper records opens the punch-card app
-- **THEN** Goal-Keeper records remain available in their original storage
+#### Scenario: First public visit
+- **WHEN** a visitor opens the showcase with no punch-card records
+- **THEN** an illustrative card and challenge are visible immediately, with a banner identifying them as example data and offering to start their own card
+
+#### Scenario: Start a personal card
+- **WHEN** the visitor chooses the banner action and completes their own card setup
+- **THEN** example records are replaced by their own records and the example banner disappears
+
+#### Scenario: Return with personal records
+- **WHEN** a visitor returns to a browser containing personal card data
+- **THEN** their records remain and no example records are added
+
+### Requirement: No Goal-Keeper migration
+The system SHALL NOT require migration, retention, or restoration of legacy Goal-Keeper records when the new showcase replaces it.
+
+#### Scenario: Existing legacy records
+- **WHEN** a browser has Goal-Keeper data and opens the replacement showcase
+- **THEN** the new app works independently without importing the legacy records
