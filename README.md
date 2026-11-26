@@ -34,7 +34,7 @@ spk-portfolio-site/
 │   └── ui/                # Shared UI components
 ├── projects/              # 🎯 Showcase mini-applications
 │   ├── registry.ts        # Project registration
-│   ├── goal-keeper/       # Goal tracking app
+│   ├── life-punch-card/   # Punch-card challenge app
 │   └── meal-planner/      # Meal planning app
 ├── lib/                   # Utilities and API functions
 ├── models/                # Database models (Dexie.js)

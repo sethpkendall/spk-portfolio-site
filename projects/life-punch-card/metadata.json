@@ -1,0 +1,13 @@
+{
+  "id": "life-punch-card",
+  "title": "Punch Cards",
+  "description": "A tactile card box for daily rituals, weekly commitments, and prize-backed challenges.",
+  "tags": ["productivity", "habits", "challenge", "local-first"],
+  "createdAt": "2026-11-26",
+  "updatedAt": "2026-11-26",
+  "featured": true,
+  "aiTools": ["OpenAI Codex"],
+  "techStack": ["React", "TypeScript", "Tailwind CSS", "Dexie.js", "IndexedDB"],
+  "category": "app",
+  "documentation": "# Punch Cards\n\nA local-first card box for repeating commitments. Create daily or weekly cards, punch individual slots, and group activities into a finite challenge with optional base and stretch prizes. Data stays in one browser; use Settings & backup to export or restore JSON. The first-visit example is fictional and can be replaced with your own card."
+}
