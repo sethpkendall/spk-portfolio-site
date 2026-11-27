@@ -27,6 +27,14 @@
 - [x] 4.4 Register the new showcase under a reviewable route and run integrated phone/desktop review of the full 56-slot scenario, visual and repeated-use quality, punch sound on/off, example takeover, backup/restore, keyboard/reduced motion, and legacy-data independence; record results and fix observed failures before cutover.
 - [x] 4.5 Remove Goal-Keeper's public registration/route and obsolete code/storage model as part of the replacement. Verify the production build, no broken links or references, and that old browser records are not imported into the new app.
 
+## 5. Review feedback — 2026-11-27
+
+- [x] 5.1 Replace the blip with a short layered mechanical ka-chunk sound. Verify one sound per successful punch, silence on load/off, and reduced-motion behavior.
+- [x] 5.2 Merge weekly slots into the daily paper card under “Anytime this week,” remove the standalone weekly card and its title/description, and verify daily/weekly slot actions at phone and desktop widths.
+- [x] 5.3 Hide unused long-game UI; put New card, a contrasting gently wiggling Add a personal challenge action, and context-only Correct history together; put a full-width Card Box action below. Verify challenge availability and correction visibility across current, previous, and future weeks.
+- [x] 5.4 Build an off-screen Card Box overlay with daily/weekly Rolodex browsing, separate active cards, animated activation/deactivation filing, and edit/close controls. Verify persistence, history preservation, keyboard access, reduced motion, and phone/desktop behavior.
+- [x] 5.5 Record the feedback retest results, run focused checks and production build, and commit this review batch locally without pushing or deploying.
+
 ## Workflow follow-up
 
 - The new app is intended to fully replace Goal-Keeper. The public cutover remains a separate deployment/review step; no legacy data migration or preservation is required.

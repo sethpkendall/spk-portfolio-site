@@ -25,7 +25,7 @@ The system SHALL show and score an activated challenge against the schedule capt
 - **THEN** the active challenge retains its original scheduled slots and punch history
 
 ### Requirement: Explain challenge progress
-The system SHALL show completed, remaining available, and missed slot counts, plus the status of each configured prize as earned, attainable, or no longer attainable. Prize status SHALL be derived from completed punches and remaining punchable slots, not forecasted from a chart trend.
+When the selected date belongs to a challenge, the system SHALL show completed, remaining available, and missed slot counts, plus the status of each configured prize as earned, attainable, or no longer attainable. When no challenge is in use for the selected date, the long-game panel SHALL be absent, including its empty-state placeholder. Prize status SHALL be derived from completed punches and remaining punchable slots, not forecasted from a chart trend.
 
 #### Scenario: Prize earned
 - **WHEN** completed punches meet a prize threshold

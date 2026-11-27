@@ -18,11 +18,11 @@ The system SHALL let a user create, edit, and archive named daily or weekly card
 - **THEN** the system rejects the save and explains the valid quantity
 
 ### Requirement: Show the current card first
-The system SHALL open directly to today's assignments and the current week's flexible assignments when an active card exists, with navigation to other dates and weeks.
+The system SHALL open directly to one paper card containing today's assignments and the current week's flexible assignments under an “Anytime this week” heading, with navigation to other dates and weeks. It SHALL NOT render a separate weekly card or a weekly title/description block.
 
 #### Scenario: Quick return
 - **WHEN** a user reopens the app during an active card period
-- **THEN** today's available punches and the weekly tray are visible without selecting a challenge, card, or goal first
+- **THEN** today's available punches and the “Anytime this week” section are visible on one card without selecting a challenge, card, or goal first
 
 #### Scenario: No active card
 - **WHEN** no card is active
@@ -65,7 +65,7 @@ The system SHALL make punch state and actions understandable without animation, 
 - **THEN** the action works, an accessible state change is exposed, and no essential feedback depends on animation
 
 ### Requirement: Delightful physical-card interaction
-The system SHALL give the card-first interface deliberate visual polish and smooth, physical-card-inspired transitions for handling and punching cards. A successful punch SHALL play a brief punch sound effect when sound is enabled. Feedback SHALL be immediate, pleasant on repeated use, and not delay the next action. The system SHALL offer a sound on/off control and SHALL start silently until the user interacts with the page.
+The system SHALL give the card-first interface deliberate visual polish and smooth, physical-card-inspired transitions for handling and punching cards. A successful punch SHALL play a brief layered mechanical ka-chunk sound effect, not a single pitched blip, when sound is enabled. Feedback SHALL be immediate, pleasant on repeated use, and not delay the next action. The system SHALL offer a sound on/off control and SHALL start silently until the user interacts with the page.
 
 #### Scenario: Punch with sound enabled
 - **WHEN** a user punches an open slot with sound enabled
@@ -74,3 +74,28 @@ The system SHALL give the card-first interface deliberate visual polish and smoo
 #### Scenario: Quiet or reduced-motion use
 - **WHEN** sound is disabled or reduced motion is requested
 - **THEN** the punch remains visually clear and accessible without sound or substantial motion
+
+### Requirement: Contextual card actions
+The system SHALL place New card and a visually contrasting Add a personal challenge action together, with a brief periodic wiggle on the challenge action when shown. It SHALL show Correct history only when the selected date is in a previous week and SHALL show a full-width Card Box action on a row below. The challenge action SHALL require at least one personal active card and no currently in-use personal challenge.
+
+#### Scenario: Previous week
+- **WHEN** the user navigates to a date in a previous week
+- **THEN** Correct history appears, and returning to the current or a future week hides it and exits correction mode
+
+#### Scenario: No personal cards
+- **WHEN** only example cards or no active cards exist
+- **THEN** Add a personal challenge is absent or unavailable without presenting an unusable challenge form
+
+### Requirement: On-demand Card Box
+The system SHALL keep the Card Box off-screen until its button is used. Its overlay SHALL provide daily and weekly inactive-card trays with one-card-at-a-time Rolodex-style browsing, plus an Active cards section grouped by daily and weekly.
+
+#### Scenario: Open and browse
+- **WHEN** a user opens the Card Box and switches between daily and weekly tabs
+- **THEN** the corresponding inactive cards can be flipped through without leaving the overlay
+
+### Requirement: File active cards reversibly
+Activating an inactive card SHALL file it into Active cards with a brief animation; deactivating it SHALL move it back to its daily or weekly tray with a reverse animation. State SHALL persist across reloads without deleting past slots or punches. Keyboard controls, focus, and reduced-motion users SHALL retain equivalent controls and status.
+
+#### Scenario: File and unfile a card
+- **WHEN** a user activates an inactive weekly card and later deactivates it
+- **THEN** it moves into and out of Active cards with animation, the saved state survives reload, and its existing punch history remains unchanged

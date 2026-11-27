@@ -7,7 +7,7 @@ See proposal.md for motivation. The portfolio is a Next.js showcase whose projec
 ## Goals / Non-Goals
 
 **Goals:**
-- Make the card, rather than analytics or setup, the default interaction on narrow and wide screens.
+- Make one combined daily/weekly card, rather than analytics or setup, the default interaction on narrow and wide screens.
 - Make visual polish and the pleasure of repeated use a primary showcase outcome, alongside useful challenge mechanics.
 - Keep schedule generation, punch state, prize math, and backup format deterministic and independently testable.
 - Let a first-time public visitor immediately explore a rich example, then replace it with personal data through a clear banner action.
@@ -44,7 +44,15 @@ Export all new-app tables in a single versioned JSON envelope. Validate schema/v
 
 ### 7. First-visit showcase seed and personal takeover
 
-Follow Aquarium Manager's first-visit example/banner convention, but seed this app's own browser-local database with a coherent example card and bounded challenge, including completed and open punches and legible prize progress. Anchor example dates relative to the visit so the today card and weekly tray are explorable. Mark example data explicitly and show a persistent banner with a direct “Start my own card” action. That action opens setup; after successful personal creation, replace example records atomically. A canceled or failed setup preserves the example. Never reseed when personal records exist, and never bundle Seth's actual challenge history or private data. Keep seed provenance distinct from ordinary personal records so clearing an example cannot clear user-created work.
+Follow Aquarium Manager's first-visit example/banner convention, but seed this app's own browser-local database with a coherent example card and bounded challenge, including completed and open punches and legible prize progress. Anchor example dates relative to the visit so today’s and this week’s assignments are explorable on the combined card. Mark example data explicitly and show a persistent banner with a direct “Start my own card” action. That action opens setup; after successful personal creation, replace example records atomically. A canceled or failed setup preserves the example. Never reseed when personal records exist, and never bundle Seth's actual challenge history or private data. Keep seed provenance distinct from ordinary personal records so clearing an example cannot clear user-created work.
+
+### 8. Feedback revision: one working card and contextual actions
+
+Fold weekly slots into the daily paper card below a simple “Anytime this week” heading, with no separate weekly card, title, or descriptive copy. Keep both daily and weekly punch counts legible on the one card. Show the challenge summary only when the selected date belongs to a challenge; no empty long-game placeholder. Put New card and a contrasting Add a personal challenge action in one row. The challenge action appears when a personal card exists and no personal challenge is currently in use; a short, infrequent CSS wiggle calls attention to it without monopolizing motion. Correct history appears only while viewing a previous week and exits automatically when returning to the current/future week. A full-width Card Box button sits below the action row.
+
+### 9. Feedback revision: on-demand Card Box
+
+Move card management to a body-mounted modal overlay. Daily and Weekly tabs provide a keyboard-operable, one-card-at-a-time Rolodex-style flip through inactive cards. An Active cards section lists filed cards, grouped by daily and weekly. Activating an inactive card animates it into the Active section; deactivating an active card animates it back to its frequency tray. Persist that state using the existing `archived` flag so old slots and punches remain untouched; retain edit for personal card definitions and keep example definitions uneditable. Filing still completes if the overlay closes during animation. Keep visible focus, status text, reduced-motion fallbacks, and a close action. Do not add a new data schema or silently migrate existing browser records.
 
 ## Risks / Trade-offs
 
