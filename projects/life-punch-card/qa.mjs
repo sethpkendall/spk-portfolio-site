@@ -9,6 +9,20 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(root, { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.getByText('Explore a sample card box').waitFor({ timeout: 30000 });
+  if (viewport.width === 390) {
+    const before = await page.locator('.pc-big-number').innerText();
+    await page.evaluate(async () => {
+      const database = await new Promise((resolve, reject) => { const request = indexedDB.open('LifePunchCardDB'); request.onsuccess = () => resolve(request.result); request.onerror = () => reject(request.error); });
+      await new Promise((resolve, reject) => { const transaction = database.transaction('cards', 'readwrite'); for (const id of ['example-stretch', 'example-journal', 'example-plan']) transaction.objectStore('cards').delete(id); transaction.oncomplete = resolve; transaction.onerror = () => reject(transaction.error); });
+      database.close();
+    });
+    await page.reload();
+    await page.getByText('Explore a sample card box').waitFor();
+    await page.getByRole('button', { name: /Open Card Box/ }).click();
+    await page.getByRole('dialog', { name: 'Card Box' }).getByRole('tab', { name: /Daily cards 2/ }).waitFor();
+    await page.getByRole('dialog', { name: 'Card Box' }).getByRole('button', { name: 'Close' }).click();
+    if ((await page.locator('.pc-big-number').innerText()) !== before) throw Error('Example update changed punch history');
+  }
   await page.evaluate(() => {
     window.__punchAudio = { contexts: 0, noise: 0 };
     const Native = window.AudioContext;

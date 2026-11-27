@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { addDays, canPunch, challengeCounts, endOfWeek, hasFutureWindow, id, materializeStandalone, mondayOf, parseKey, prizeStatus, punch, punchDB, replaceFromBackup, saveCard, slotsForChallenge, snapshot, todayKey, undo, validateBackup, validateCard, validateChallenge, type Activity, type Backup, type Card, type Challenge, type Slot } from './data';
-import { seedExample } from './example';
+import { ensureExampleCardBox, seedExample } from './example';
 import CardBox from './CardBox';
 import './style.css';
 
@@ -104,6 +104,7 @@ function PunchCardApp() {
   const [viewDate,setViewDate]=useState(todayKey()); const [currentDate,setCurrentDate]=useState(todayKey()); const [editor,setEditor]=useState<Card|true|false>(false);const [challengeEditor,setChallengeEditor]=useState(false);const [showSettings,setShowSettings]=useState(false);const [showCardBox,setShowCardBox]=useState(false);const [message,setMessage]=useState('');const [correction,setCorrection]=useState(false);
   const seeded=useRef(false);
   useEffect(()=>{if(cards && cards.length===0 && settings===undefined && !seeded.current){seeded.current=true;seedExample().catch(e=>setMessage((e as Error).message));}},[cards,settings]);
+  useEffect(()=>{if(settings?.origin==='example' && cards && ['example-stretch','example-journal','example-plan'].some(exampleId=>!cards.some(card=>card.id===exampleId))){void ensureExampleCardBox().catch(e=>setMessage((e as Error).message));}},[cards,settings]);
   useEffect(()=>{const timer=setInterval(()=>setCurrentDate(todayKey()),30000);return ()=>clearInterval(timer);},[]);
   useEffect(()=>{if(mondayOf(viewDate)>=mondayOf(currentDate))setCorrection(false);},[viewDate,currentDate]);
   useEffect(()=>{if(cards?.length){void materializeStandalone(cards,viewDate).catch(e=>setMessage((e as Error).message));}},[cards,viewDate]);

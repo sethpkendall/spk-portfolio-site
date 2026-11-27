@@ -34,9 +34,10 @@ test('separate database never opens or imports legacy GoalKeeperDB',async()=>{
  const c=card('daily');await saveCard(c);assert.equal((await indexedDB.databases()).some(d=>d.name==='GoalKeeperDB'),false);
 });
 test('example takeover is atomic and leaves personal records alone',async()=>{
- const {seedExample}=await import('./example');await seedExample();assert.equal(await punchDB.cards.count(),5);const exampleSlots=await punchDB.slots.count();assert.equal(exampleSlots,56);assert.ok((await punchDB.completions.count())>0);
+ const {seedExample,ensureExampleCardBox}=await import('./example');await seedExample();assert.equal(await punchDB.cards.count(),5);const exampleSlots=await punchDB.slots.count();assert.equal(exampleSlots,56);assert.ok((await punchDB.completions.count())>0);
+ const examplePunches=await punchDB.completions.count();await punchDB.cards.bulkDelete(['example-stretch','example-journal','example-plan']);await ensureExampleCardBox();await ensureExampleCardBox();assert.equal(await punchDB.cards.count(),5);assert.equal(await punchDB.completions.count(),examplePunches);
  const c=card('daily');await saveCard(c,true);assert.deepEqual((await punchDB.cards.toArray()).map(x=>x.id),[c.id]);assert.equal(await punchDB.challenges.count(),0);assert.equal(await punchDB.slots.where('origin').equals('example').count(),0);assert.equal((await punchDB.settings.get('main'))?.origin,'personal');
- await seedExample();assert.equal(await punchDB.cards.count(),1);
+ await seedExample();await ensureExampleCardBox();assert.equal(await punchDB.cards.count(),1);
 });
 test('card edits preserve current standalone slots and refresh later periods',async()=>{
  const c=card('daily');await saveCard(c);const {materializeStandalone}=await import('./data');await materializeStandalone([c],todayKey());const todaySlots=await punchDB.slots.where('date').equals(todayKey()).toArray();assert.equal(todaySlots.length,1);

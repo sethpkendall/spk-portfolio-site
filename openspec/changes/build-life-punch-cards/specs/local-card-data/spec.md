@@ -53,6 +53,10 @@ On first visit to an empty punch-card database, the system SHALL seed clearly la
 - **WHEN** a visitor returns to a browser containing personal card data
 - **THEN** their records remain and no example records are added
 
+#### Scenario: Existing example browser receives Card Box demos
+- **WHEN** a browser contains an older example-only card set without the inactive Card Box examples
+- **THEN** only the missing inactive examples are added, without changing its existing punches or adding examples to a personal record
+
 ### Requirement: No Goal-Keeper migration
 The system SHALL NOT require migration, retention, or restoration of legacy Goal-Keeper records when the new showcase replaces it.
 
