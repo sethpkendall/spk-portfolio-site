@@ -13,8 +13,8 @@ test('local dates roll over calendar and DST; weekly weekend slot is singular',(
  const weekly=slotsForCard(card('weekly',1,[0,6]),'2026-03-02')[0];assert.equal(canPunch(weekly,'2026-03-06'),false);assert.equal(canPunch(weekly,'2026-03-07'),true);assert.equal(canPunch(weekly,'2026-03-08'),true);assert.equal(hasFutureWindow(weekly,'2026-03-09'),false);
 });
 test('four-week fixture makes 56 stable slots with week labels and frozen snapshot',()=>{
- const daily=card('daily');const weekly=card('weekly');weekly.activities=[{id:id(),label:'Weigh',quantity:1,allowedDays:[0,6]},{id:id(),label:'Home',quantity:1,allowedDays:[0,1,2,3,4,5,6],milestones:['Choose','Gather','Build','Finish']},{id:id(),label:'OpenClaw',quantity:3,allowedDays:[0,1,2,3,4,5,6]},{id:id(),label:'Conga',quantity:2,allowedDays:[0,1,2,3,4,5,6]}];
- const run=challenge([daily,weekly]);const slots=validateChallenge(run,[daily,weekly]);assert.equal(slots.length,56);assert.equal(new Set(slots.map(s=>s.id)).size,56);assert.deepEqual(slots.filter(s=>s.activityId===weekly.activities[1].id).map(s=>s.label),['Choose','Gather','Build','Finish']);weekly.activities[1].label='Changed';assert.equal(slots[0].label,'Activity');assert.equal(slots.some(s=>s.label==='Changed'),false);
+ const daily=card('daily');const weekly=card('weekly');weekly.activities=[{id:id(),label:'Recipe',quantity:1,allowedDays:[0,6]},{id:id(),label:'Tidy',quantity:1,allowedDays:[0,1,2,3,4,5,6],milestones:['Choose','Sort','Put away','Enjoy']},{id:id(),label:'Walk',quantity:3,allowedDays:[0,1,2,3,4,5,6]},{id:id(),label:'Hobby',quantity:2,allowedDays:[0,1,2,3,4,5,6]}];
+ const run=challenge([daily,weekly]);const slots=validateChallenge(run,[daily,weekly]);assert.equal(slots.length,56);assert.equal(new Set(slots.map(s=>s.id)).size,56);assert.deepEqual(slots.filter(s=>s.activityId===weekly.activities[1].id).map(s=>s.label),['Choose','Sort','Put away','Enjoy']);weekly.activities[1].label='Changed';assert.equal(slots[0].label,'Activity');assert.equal(slots.some(s=>s.label==='Changed'),false);
 });
 test('punch is idempotent, undo reverses; past punch requires correction',async()=>{
  const c=card('daily'), s=slotsForCard(c,'2026-11-23')[0];await punchDB.slots.add(s);assert.equal(await punch(s,'2026-11-23'),true);assert.equal(await punch(s,'2026-11-23'),false);assert.equal(await punchDB.completions.count(),1);await undo(s.id);assert.equal(await punchDB.completions.count(),0);await assert.rejects(punch(s,'2026-11-24'));assert.equal(await punch(s,'2026-11-24',true),true);assert.ok((await punchDB.completions.get(s.id))?.correctedAt);
@@ -38,6 +38,24 @@ test('example takeover is atomic and leaves personal records alone',async()=>{
  const examplePunches=await punchDB.completions.count();await punchDB.cards.bulkDelete(['example-stretch','example-journal','example-plan']);await ensureExampleCardBox();await ensureExampleCardBox();assert.equal(await punchDB.cards.count(),5);assert.equal(await punchDB.completions.count(),examplePunches);
  const c=card('daily');await saveCard(c,true);assert.deepEqual((await punchDB.cards.toArray()).map(x=>x.id),[c.id]);assert.equal(await punchDB.challenges.count(),0);assert.equal(await punchDB.slots.where('origin').equals('example').count(),0);assert.equal((await punchDB.settings.get('main'))?.origin,'personal');
  await seedExample();await ensureExampleCardBox();assert.equal(await punchDB.cards.count(),1);
+});
+test('example refresh replaces old goal labels without resetting punches or filing state',async()=>{
+ const {seedExample,ensureExampleCardBox}=await import('./example');await seedExample();
+ const beforePunches=await punchDB.completions.toArray();
+ const daily=await punchDB.cards.get('example-daily');assert.ok(daily);
+ await punchDB.cards.put({...daily,title:'Old sample card',activities:[{...daily.activities[0],label:'Old sample task'}],archived:true});
+ const run=await punchDB.challenges.get('example-challenge');assert.ok(run);
+ await punchDB.challenges.put({...run,activities:run.activities.map(source=>source.cardId==='example-daily'?{...source,cardTitle:'Old sample card',activity:{...source.activity,label:'Old sample task'}}:source)});
+ const oldSlot=(await punchDB.slots.where('cardId').equals('example-daily').first());assert.ok(oldSlot);
+ await punchDB.slots.put({...oldSlot,label:'Old sample task',cardTitle:'Old sample card'});
+ await ensureExampleCardBox();
+ assert.equal((await punchDB.cards.get('example-daily'))?.title,'A little each day');
+ assert.equal((await punchDB.cards.get('example-daily'))?.archived,true);
+ assert.equal((await punchDB.challenges.get('example-challenge'))?.activities[0].activity.label,'Read a page');
+ assert.equal((await punchDB.slots.get(oldSlot.id))?.label,'Read a page');
+ assert.deepEqual(await punchDB.completions.toArray(),beforePunches);
+ const personal=card('daily');await punchDB.cards.add(personal);await punchDB.cards.update('example-daily',{title:'Leave alone'});await ensureExampleCardBox();
+ assert.equal((await punchDB.cards.get('example-daily'))?.title,'Leave alone');
 });
 test('card edits preserve current standalone slots and refresh later periods',async()=>{
  const c=card('daily');await saveCard(c);const {materializeStandalone}=await import('./data');await materializeStandalone([c],todayKey());const todaySlots=await punchDB.slots.where('date').equals(todayKey()).toArray();assert.equal(todaySlots.length,1);

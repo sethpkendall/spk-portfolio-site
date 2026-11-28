@@ -68,3 +68,17 @@
 @media(max-width:800px){.pc-layout.has-challenge{grid-template-columns:1fr}}
 @media(max-width:520px){.pc-toolbar{display:grid;grid-template-columns:1fr 1fr}.pc-toolbar>button{padding:10px 7px;font-size:11px}.pc-toolbar>button:last-child:nth-child(3){grid-column:1/-1}.pc-box-modal{padding:16px}.pc-rolodex{padding:16px 9px 10px}.pc-rolodex-card{padding:24px 14px 14px}.pc-active-row{flex-wrap:wrap}.pc-active-row>div{flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.pc-challenge-action,.pc-rolodex-card,.pc-active-row{animation:none!important;transition:none!important}}
+
+/* Squared stock and visible metal binding shared by the working card and Card Box. */
+.pc-paper,.pc-rolodex-card,.pc-side-card,.pc-slot,.pc-example-banner,.pc-active-file{border-radius:0}
+.pc-paper{margin-top:16px;padding-top:35px}
+.pc-rolodex{overflow:visible;padding-top:27px}
+.pc-rolodex-card{padding-top:35px}
+.pc-binding{position:absolute;top:-16px;left:14%;right:14%;display:flex;justify-content:space-between;pointer-events:none;z-index:2}
+.pc-binding span{position:relative;display:block;width:23px;height:35px;border:4px solid #84948a;border-radius:13px;background:linear-gradient(90deg,#b8c5bb,#65796c 45%,#dce5d9 75%,#829588);box-shadow:inset 0 0 0 3px #f4f7ed,1px 2px 2px #354c3b55}
+.pc-binding span:after{content:'';position:absolute;left:4px;right:4px;bottom:2px;height:9px;border-radius:50%;background:#546653;box-shadow:inset 0 2px 2px #263b2d}
+.pc-top{margin-bottom:24px}
+.pc-brand-mark{border:0;flex:none;padding:0;line-height:1}
+.pc-top-action{display:grid;place-items:center;flex:none;width:43px;height:43px;margin:0 1px 0 auto;padding:0;border-radius:0}
+.pc-top-action:hover{background:#e8f1e6}
+@media(max-width:520px){.pc-paper{padding-top:35px}.pc-top-action{width:41px;height:41px}.pc-binding{left:12%;right:12%}}

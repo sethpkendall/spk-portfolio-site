@@ -10,8 +10,8 @@ Punch cards turn recurring daily and weekly commitments into visible, quickly ac
 The system SHALL let a user create, edit, and archive named daily or weekly cards with at least one activity. Each activity SHALL have a label and a positive integer quantity per day or week.
 
 #### Scenario: Create daily and weekly cards
-- **WHEN** a user saves a daily card with one teeth-whitening activity and a weekly card with three OpenClaw sessions
-- **THEN** the system shows one teeth slot on each active day and three distinguishable OpenClaw slots in each active week
+- **WHEN** a user saves a daily card with one reading activity and a weekly card with three short walks
+- **THEN** the system shows one reading slot on each active day and three distinguishable walking slots in each active week
 
 #### Scenario: Invalid quantity
 - **WHEN** a user attempts to save an activity with zero or a fractional quantity
@@ -19,6 +19,7 @@ The system SHALL let a user create, edit, and archive named daily or weekly card
 
 ### Requirement: Show the current card first
 The system SHALL open directly to one paper card containing today's assignments and the current week's flexible assignments under an “Anytime this week” heading, with navigation to other dates and weeks. It SHALL NOT render a separate weekly card or a weekly title/description block.
+The card SHALL use squared corners and visible solid-ring binding. Its “Today's tasks” count SHALL include only daily slots; the separate “Anytime this week” count SHALL include only weekly slots.
 
 #### Scenario: Quick return
 - **WHEN** a user reopens the app during an active card period
@@ -42,8 +43,8 @@ The system SHALL record one completion per scheduled slot, visibly distinguish c
 ### Requirement: Respect assignment windows
 The system SHALL associate daily slots with one local calendar day and weekly slots with a defined seven-day card week. A weekly activity MAY restrict completion to selected weekdays, including weekend-only; slots outside their window SHALL remain visible in history but cannot be newly punched without an explicit correction action.
 
-#### Scenario: Weekend weigh-in
-- **WHEN** a weekly weigh-in is restricted to Saturday or Sunday
+#### Scenario: Weekend recipe
+- **WHEN** a weekly recipe activity is restricted to Saturday or Sunday
 - **THEN** its open slot is punchable on either day once, and not punchable on other weekdays
 
 #### Scenario: Missed daily slot
@@ -74,6 +75,13 @@ The system SHALL give the card-first interface deliberate visual polish and smoo
 #### Scenario: Quiet or reduced-motion use
 - **WHEN** sound is disabled or reduced motion is requested
 - **THEN** the punch remains visually clear and accessible without sound or substantial motion
+
+### Requirement: Playful header controls
+The logo SHALL be a keyboard-operable button that plays the punch sound on demand when sound is enabled. Settings and backup SHALL open from a compact, accessible icon button in the header.
+
+#### Scenario: Try the punch sound
+- **WHEN** a user activates the logo with sound enabled
+- **THEN** the punch sound plays without changing any card or completion
 
 ### Requirement: Contextual card actions
 The system SHALL place New card and a visually contrasting Add a personal challenge action together, with a brief periodic wiggle on the challenge action when shown. It SHALL show Correct history only when the selected date is in a previous week and SHALL show a full-width Card Box action on a row below. The challenge action SHALL require at least one personal active card and no currently in-use personal challenge.

@@ -35,6 +35,13 @@
 - [x] 5.4 Build an off-screen Card Box overlay with daily/weekly Rolodex browsing, separate active cards, animated activation/deactivation filing, and edit/close controls. Verify persistence, history preservation, keyboard access, reduced motion, and phone/desktop behavior.
 - [x] 5.5 Record the feedback retest results, run focused checks and production build, and commit this review batch locally without pushing or deploying.
 
+## 6. Review feedback — 2026-11-28
+
+- [x] 6.1 Square the working and Card Box cards and place visible ring binding on each; replace the header text action with an aligned settings icon and make the logo play the punch sound when enabled.
+- [x] 6.2 Replace personally specific example wording in new and existing example-only records without resetting completions or filing state; leave personal records untouched.
+- [x] 6.3 Label the daily section “Today's tasks” and count only daily slots above it, leaving the weekly count below.
+- [x] 6.4 Run focused data, browser, TypeScript, OpenSpec, and production-build checks; inspect phone and desktop renderings, then commit this review batch locally.
+
 ## Workflow follow-up
 
 - The new app is intended to fully replace Goal-Keeper. The public cutover remains a separate deployment/review step; no legacy data migration or preservation is required.

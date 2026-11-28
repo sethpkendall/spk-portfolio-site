@@ -72,8 +72,8 @@ export default function CardBox({ cards, onClose, onEdit, onMessage }: { cards: 
     <p className="pc-box-intro">Flip through the cards you have put away. File one into Active cards to bring it back into use.</p>
     <div className="pc-box-tabs" role="tablist" aria-label="Card frequency">{(['daily','weekly'] as const).map(tab => <button key={tab} id={`pc-cardbox-tab-${tab}`} type="button" role="tab" aria-controls="pc-cardbox-tray" aria-selected={frequency === tab} tabIndex={frequency === tab ? 0 : -1} onKeyDown={tabKeyDown} onClick={() => changeTab(tab)}>{tab === 'daily' ? 'Daily cards' : 'Weekly cards'} <span>{cards.filter(card => card.frequency === tab && card.archived).length}</span></button>)}</div>
     <div className="pc-rolodex" id="pc-cardbox-tray" role="tabpanel" aria-labelledby={`pc-cardbox-tab-${frequency}`}>
-      <div className="pc-rolodex-rail" aria-hidden="true"><span /><span /><span /></div>
       {current ? <div key={`${current.id}-${flip}-${index}`} className={`pc-rolodex-card is-${flip}${motion?.id === current.id && motion.kind === 'filing' ? ' is-filing' : ''}${returning === current.id ? ' is-returning' : ''}`}>
+        <div className="pc-binding" aria-hidden="true"><span/><span/><span/></div>
         {cardBody(current)}
         <div className="pc-box-card-actions"><button className="pc-primary" disabled={!!motion} onClick={() => file(current, true)}>Activate card</button>{current.origin === 'personal' && <button className="pc-text-button" onClick={() => onEdit(current)}>Edit</button>}</div>
       </div> : <div className="pc-rolodex-empty" role="status">No inactive {frequency} cards. Deactivate a card below to put it in this tray.</div>}

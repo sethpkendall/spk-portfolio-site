@@ -10,7 +10,7 @@ Challenges group punch-card assignments into a bounded run and give truthful, ea
 The system SHALL let a user choose a start date, a positive number of seven-day weeks, included card activities, and optional base and stretch prize labels with punch-count thresholds. A stretch threshold SHALL exceed the base threshold and no threshold SHALL exceed scheduled slots.
 
 #### Scenario: Four-week configuration
-- **WHEN** a user selects four weeks with daily whitening, one weekly weigh-in, one weekly home milestone, three weekly OpenClaw sessions, and two weekly Conga sessions
+- **WHEN** a user selects four weeks with daily reading, one weekly recipe, one weekly tidying milestone, three short walks, and two hobby sessions
 - **THEN** the challenge schedules 56 individual slots across its four weeks
 
 #### Scenario: Invalid prize threshold
