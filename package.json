@@ -4,7 +4,9 @@
     "dev": "next",
     "build": "next build",
     "start": "next start",
-    "setup": "node ./lib/setup.js"
+    "setup": "node ./lib/setup.js",
+    "test:punch": "node --import tsx --test projects/life-punch-card/data.test.ts",
+    "qa:punch": "node projects/life-punch-card/qa.mjs"
   },
   "engines": {
     "node": "26.x"
@@ -53,6 +55,9 @@
     "vaul": "^0.9.9"
   },
   "devDependencies": {
-    "@types/react-syntax-highlighter": "^15.5.13"
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "fake-indexeddb": "^6.2.8",
+    "playwright": "^1.65.1",
+    "tsx": "^4.23.15"
   }
 }

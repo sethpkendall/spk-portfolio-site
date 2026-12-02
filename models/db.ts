@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import { Meal, Food, Recipe, GroceryListItem, Session, Goal, Log, Aquarium, Inhabitant, ActivityType, ActivityLog, EquipmentItem, PomodoroSession, PomodoroSettings } from './interfaces';
+import { Meal, Food, Recipe, GroceryListItem, Aquarium, Inhabitant, ActivityType, ActivityLog, EquipmentItem, PomodoroSession, PomodoroSettings } from './interfaces';
 
 
 export class MealPlannerDB extends Dexie {
@@ -39,22 +39,6 @@ export class MealPlannerDB extends Dexie {
 }
 
 export const mpDB = new MealPlannerDB();
-
-export class GoalKeeperDB extends Dexie {
-    sessions!: Table<Session, number>
-    goals!: Table<Goal, number>
-    logs!: Table<Log, number>
-    constructor() {
-        super('GoalKeeperDB');
-        this.version(3).stores({
-            sessions: '++id, title, startDate, endDate, goals, baseReward, baseRewardValue, reachReward, reachRewardValue',
-            goals: '++id, title, type, unit, baseLabel, baseValue, basePoints, reachLabel, reachValue, countFrequency, logs',
-            logs: '++id, value'
-        });
-    }
-}
-
-export const gkDB = new GoalKeeperDB();
 
 // ── Aquarium Manager DB ───────────────────────────────────────
 
