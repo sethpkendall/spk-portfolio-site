@@ -150,8 +150,8 @@ claim of testing two physical devices. The change was archived on November 19,
 See VERIFICATION.md for evidence.
 
 Before deployment, use [RELEASE-READINESS.md](RELEASE-READINESS.md) for the
-current live-check status. Confirmed clear and expiry remain open; the neutral
-sign-out transition and separate mobile drawer defects also need on-device
+current live-check status. Confirmed clear passed in development; expiry, the
+neutral sign-out transition, and separate mobile drawer defects need on-device
 follow-up. Configure production SMTP and server-only Vercel env, review the
 framework upgrade, and run a CMS-configured build. Existing automated checks
 do not substitute for unrun live checks. Push, production migration, and

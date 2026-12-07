@@ -1,8 +1,9 @@
 # Private meal planner — release readiness
 
-Checked November 20, 2026 (UTC). This is a preparation record, **not deployment
-approval**. Recheck mutable provider settings immediately before an approved
-release. The accepted implementation and archived OpenSpec change remain closed;
+Provider settings checked November 20, 2026 (UTC); development clear evidence
+updated December 7. This is a preparation record, **not deployment approval**.
+Recheck mutable provider settings immediately before an approved release.
+The accepted implementation and archived OpenSpec change remain closed;
 see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 
 ## Preview QA checkpoint — November 19–20
@@ -80,7 +81,14 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   and confirmed it works with his previous local data still present. This is
   owner-reported development demo-continuity verification; no demo or private
   planner records were changed by this check.
-- Confirmed clear and expiry remain pending.
+- On December 7, Seth reported that he had previously completed the in-app
+  confirmed clear and observed the expected empty planner. A read-only check
+  through the restricted development runtime role found zero meals, foods,
+  ingredient links, and grocery rows. The single plan row remains as the
+  intended revision tombstone. This closes the development confirmed-clear
+  gate; the exact date of Seth's in-app action was not recorded. The local-demo
+  continuity check above occurred before the clear and was not repeated after it.
+- Expiry and the neutral sign-out transition retest remain pending.
 
 ## Candidate and observed state
 
@@ -108,11 +116,10 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
 3. With Seth, finish the still-unrun real-session checks in development:
-   confirmed clear, expiry, and on-device retest of the neutral sign-out
-   transition. Cross-tab private-view clearing, the fresh-load signed-out
-   state, and local demo continuity have already passed.
-   Preserve existing planner data before a clear;
-   use disposable data where possible. Automated tests are not substitutes.
+   expiry and on-device retest of the neutral sign-out transition. Confirmed
+   clear, cross-tab private-view clearing, the fresh-load signed-out state,
+   and local demo continuity have already passed within their recorded scopes.
+   Automated tests are not substitutes.
    Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
    and misdirected-tap behavior in a focused follow-up before production.
 4. Verify the exact production migration target and schema, create a restricted
