@@ -57,7 +57,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 - The development export check passed on November 20: Seth tapped **Export**
   in tab 2 and confirmed that the JSON file downloaded. Its contents and
   restorability were not independently inspected; the app has no user-facing
-  import. The test planner data has not been cleared.
+  import. The test planner data was later cleared as described below.
 - On November 21, Seth signed out in tab 2 and observed tab 1 replace its
   private planner with the sign-in view without a refresh. After he refreshed
   tab 1, it still displayed the sign-in view and no private plan. These are
@@ -89,6 +89,15 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   gate; the exact date of Seth's in-app action was not recorded. The local-demo
   continuity check above occurred before the clear and was not repeated after it.
 - Expiry and the neutral sign-out transition retest remain pending.
+- A December 7 local follow-up replaces only the private meal editor's mobile
+  draggable sheet with a fixed, scrollable dialog sized to the visual viewport.
+  This targets the distinct keyboard obstruction, scroll-dismiss prompt, and
+  misdirected **Add ingredient** tap. The public demo retains its existing
+  drawer. TypeScript and four focused mobile browser scenarios passed, including
+  a simulated keyboard resize, ingredient tap, scroll, full meal flow, demo
+  drawer, and mocked 401 expiry behavior. A real Android retest is still
+  required; this is not yet an on-device pass. The live owner-session expiry
+  check and sign-out transition retest also remain open.
 
 ## Candidate and observed state
 
@@ -120,8 +129,9 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    clear, cross-tab private-view clearing, the fresh-load signed-out state,
    and local demo continuity have already passed within their recorded scopes.
    Automated tests are not substitutes.
-   Investigate and resolve the distinct mobile drawer/keyboard, scroll-dismiss,
-   and misdirected-tap behavior in a focused follow-up before production.
+   Retest the local mobile dialog follow-up on Android for keyboard obstruction,
+   scroll-dismiss, and misdirected taps before production. Browser emulation
+   alone does not close these owner-reported defects.
 4. Verify the exact production migration target and schema, create a restricted
    pooled runtime role with only private-schema DML, and keep the DDL/unpooled
    credential outside app runtime. Confirm `private_planner` is not exposed via
