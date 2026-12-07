@@ -275,6 +275,41 @@ test("lost response blocks replay, offline drafts stay local, expiry clears the 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+test("private mobile meal form remains usable above a resized keyboard", async ({
+  page,
+  context,
+}, info) => {
+  test.skip(info.project.name !== "mobile");
+  await mockPlan(context);
+  await page.goto("/meal-planner");
+  await startMeal(page, "Keyboard soup");
+  const form = page.getByRole("dialog");
+  let discardPrompts = 0;
+  page.on("dialog", (prompt) => {
+    discardPrompts++;
+    void prompt.dismiss();
+  });
+
+  await page.evaluate(() => {
+    Object.defineProperty(window.visualViewport, "height", {
+      configurable: true,
+      value: 480,
+    });
+    window.visualViewport?.dispatchEvent(new Event("resize"));
+  });
+  await expect.poll(async () => (await form.boundingBox())?.height).toBe(480);
+  await page.getByRole("button", { name: "Add ingredient", exact: true }).click();
+  await expect(page.getByLabel("Ingredient 1 name")).toBeVisible();
+  await expect(page.getByLabel("Instructions")).not.toBeFocused();
+  await form.locator("div.overflow-y-auto").evaluate((element) => {
+    element.scrollTop = element.scrollHeight;
+  });
+  await expect(form).toBeVisible();
+  expect(discardPrompts).toBe(0);
+  await page.getByRole("button", { name: "Close meal form" }).click();
+  expect(discardPrompts).toBe(1);
+});
+
 test("sign-out clears other tabs and ignores an outstanding mutation response", async ({
   page,
   context,

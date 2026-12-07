@@ -582,6 +582,7 @@ export default function PrivatePlanner() {
         }}
         title={draft?.id ? "Edit meal" : "Add meal"}
         description={draft ? `${formatDate(draft.date)} · ${draft.type}` : ""}
+        mobileMode="fixed"
       >
         {draft && (
           <form

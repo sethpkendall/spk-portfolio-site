@@ -8,7 +8,7 @@ module.exports = (phase) => ({
   allowedDevOrigins:
     phase === PHASE_DEVELOPMENT_SERVER &&
     (process.env.PUBLIC_URL || process.env.APP_ORIGIN)
-      ? [new URL(process.env.PUBLIC_URL || process.env.APP_ORIGIN).hostname]
+      ? ["127.0.0.1", new URL(process.env.PUBLIC_URL || process.env.APP_ORIGIN).hostname]
       : [],
   images: {
     loader: "custom",
