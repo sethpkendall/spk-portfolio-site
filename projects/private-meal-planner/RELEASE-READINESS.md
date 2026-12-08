@@ -44,8 +44,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   discard-changes prompt as though he had dragged the drawer closed; tapping
   **Add ingredient** focused the Instructions field instead. These are
   owner-reported mobile interactions, not yet reproduced by the agent. They
-  remain open for a separate focused UI session; do not treat the earlier
-  keyboard-fix pass as covering them.
+  remained open for a separate focused UI session; the December 8 retest below
+  covers them, not the earlier keyboard-fix pass.
 - The development stale-edit/recovery check passed on November 20: tab 1 saved
   disposable meal A; tab 2, left stale, rejected meal B with the expected
   conflict message; **Discard draft and refresh** then
@@ -101,11 +101,11 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   a simulated keyboard resize, ingredient tap, scroll, full meal flow, demo
   drawer, and mocked 401 expiry behavior. On December 8, Seth reported that
   adding a meal after signing back in worked on Android and left the session
-  signed in. This confirms meal creation on device, but his report did not
-  separately specify whether keyboard obstruction, scroll-dismiss, and the
-  **Add ingredient** tap all passed; keep those focused checks open. The live
-  owner-session expiry check also remains open; the sign-out transition passed
-  as recorded above.
+  signed in. He subsequently confirmed that opening the keyboard, scrolling,
+  and tapping **Add ingredient** worked as expected on the phone. This closes
+  the focused mobile interaction retest as an owner-reported development
+  preview pass. The live owner-session expiry check remains open; the sign-out
+  transition passed as recorded above.
 
 ## Candidate and observed state
 
@@ -137,9 +137,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    clearing, the fresh-load signed-out state, and local demo continuity have
    passed within their recorded scopes.
    Automated tests are not substitutes.
-   Retest the local mobile dialog follow-up on Android for keyboard obstruction,
-   scroll-dismiss, and misdirected taps before production. Browser emulation
-   alone does not close these owner-reported defects.
+   The local mobile dialog follow-up passed Seth's Android retest on December 8.
 4. Verify the exact production migration target and schema, create a restricted
    pooled runtime role with only private-schema DML, and keep the DDL/unpooled
    credential outside app runtime. Confirm `private_planner` is not exposed via
