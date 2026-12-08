@@ -99,9 +99,13 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   misdirected **Add ingredient** tap. The public demo retains its existing
   drawer. TypeScript and four focused mobile browser scenarios passed, including
   a simulated keyboard resize, ingredient tap, scroll, full meal flow, demo
-  drawer, and mocked 401 expiry behavior. A real Android retest is still
-  required; this is not yet an on-device pass. The live owner-session expiry
-  check remains open; the sign-out transition passed as recorded above.
+  drawer, and mocked 401 expiry behavior. On December 8, Seth reported that
+  adding a meal after signing back in worked on Android and left the session
+  signed in. This confirms meal creation on device, but his report did not
+  separately specify whether keyboard obstruction, scroll-dismiss, and the
+  **Add ingredient** tap all passed; keep those focused checks open. The live
+  owner-session expiry check also remains open; the sign-out transition passed
+  as recorded above.
 
 ## Candidate and observed state
 
