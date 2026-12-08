@@ -1,10 +1,39 @@
 # Private meal planner — release readiness
 
-Provider settings checked November 20, 2026 (UTC); development QA evidence
-updated December 8. This is a preparation record, **not deployment approval**.
-Recheck mutable provider settings immediately before an approved release.
+Provider settings were first checked November 20, 2026 (UTC); release execution
+was updated December 8. Seth authorized proceeding toward production on
+December 8, accepted a real-session expiry check after deployment, and did not
+require a separate downtime approval. This records progress, **not a completed
+deployment**. Recheck mutable provider settings before the production merge.
 The accepted implementation and archived OpenSpec change remain closed;
 see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
+
+## Release execution checkpoint — December 8
+
+- Refreshed `origin/main` at `f5fdcda` and merged it into the planner branch at
+  `1c9bab9`, preserving the already-merged Punch Cards changes. The two package
+  conflicts were resolved by retaining both test suites and their dependencies.
+  Node 26 checks passed: 13 private tests, 10 Punch Cards tests, TypeScript,
+  18 browser checks (2 skipped), two strict OpenSpec specs, `git diff --check`,
+  and a fixture-free local build without Contentful variables. That local build
+  does not prove genuine CMS content. The head was pushed to the feature branch;
+  Vercel Preview reported success for that exact SHA. The preview is protected,
+  so a rendered page check by the agent remains unverified. [Draft PR #11](https://github.com/sethpkendall/spk-portfolio-site/pull/11)
+  tracks the release. `main` remains at `f5fdcda`.
+- Reverified Neon project `red-butterfly-13807271`: the default `production`
+  branch is `br-gentle-rain-berb08uc`, distinct from `private-planner-dev`.
+  Its private planner schema and public migration ledger were absent. Applied
+  only `001_private_meal_planner` using the direct production owner connection;
+  verified the recorded SQL checksum, five private tables, and zero plan rows.
+  Created `private_planner_app` scoped to DML on the private schema, proved it
+  has no superuser/admin membership, and verified a pooled login and read.
+  Neon Data API was not provisioned for this branch.
+- Set the production Auth trusted domain to exactly
+  `https://sethpkendall.com`, named the app **Private Meal Planner**, and
+  disabled localhost access. The production email provider still reports
+  Neon's shared testing sender. Dedicated SMTP and Vercel production variables
+  are **not configured**. Vercel CLI device authorization and Seth's SMTP
+  choice are pending; no production deployment has occurred.
 
 ## Preview QA checkpoint — November 19–20
 
@@ -107,7 +136,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   preview pass. The live owner-session expiry check remains open; the sign-out
   transition passed as recorded above.
 
-## Candidate and observed state
+## Historical candidate and observed state — November 20
 
 | Area | Result |
 | --- | --- |
@@ -119,58 +148,44 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 | Automated checks | Fresh Node 26: 13/13 private tests, TypeScript, 14/14 Chromium browser tests, strict validation of both main specs, and `git diff --check` passed. A fixture-backed build generated all 16 pages; this only checks route/framework compatibility. |
 | Genuine build | **Blocked.** With `NODE_OPTIONS` unset and no Contentful variables in the local ignored environment, Next 16.4.6 compiled and typechecked, then failed while prerendering `/` because `getAllPosts` returned no posts. The fixture must never be used for deployment. React 18 deprecation and stale Browserslist warnings remain. |
 
-## Unclosed release gates
+## Remaining work before and after production merge
 
-1. Inspect the identified Vercel project's still-unseen project ID, domain/Git
-   linkage, Node runtime, build settings, complete variable-name list, and
-   rollback controls using a logged-in read-only view when available. Seth has
-   confirmed preview and production push triggers, but the URL alone does not
-   grant settings access. Preserve unrelated settings. A Vercel preview with
-   the existing Contentful environment can provide a genuine CMS-configured
-   build without copying secrets into Git or chat. GitHub publishing also needs
-   an authorized identity.
-2. Agree on a production-capable email delivery arrangement and any cost **before**
-   configuring it. Production currently uses shared email delivery. Verify an
-   actual owner code and effective rate limiting after configuration.
-3. With Seth, finish the still-unrun real-session expiry check in development.
-   The neutral sign-out transition, confirmed clear, cross-tab private-view
-   clearing, the fresh-load signed-out state, and local demo continuity have
-   passed within their recorded scopes.
-   Automated tests are not substitutes.
-   The local mobile dialog follow-up passed Seth's Android retest on December 8.
-4. Verify the exact production migration target and schema, create a restricted
-   pooled runtime role with only private-schema DML, and keep the DDL/unpooled
-   credential outside app runtime. Confirm `private_planner` is not exposed via
-   Data API. These are pending production changes, **not** preparatory actions.
+1. Finish Vercel device authorization, then inspect the identified existing
+   project's ID, Git/domain linkage, Node runtime, complete variable-name list,
+   and rollback control. Preserve unrelated Contentful settings. Configure
+   production-only server variables using the production pooled restricted
+   role and branch-matched Auth URL. No migration credential or management key
+   belongs in Vercel runtime.
+2. Select and configure a dedicated email provider without unapproved spend.
+   Verify actual owner-code delivery. Neon currently uses its shared testing
+   sender; do not mistake that for a configured production SMTP service.
+3. Complete genuine CMS-backed Preview review and merge the final PR head to
+   `main` under Seth's December 8 authorization, then verify the deployment,
+   owner login/save/reload, anonymous/non-owner denial, public demo, and posts.
+   Real-session expiry is explicitly deferred until after deployment. The
+   local mobile dialog follow-up passed Seth's Android retest on December 8.
 
-## Proposed execution sequence — requires separate explicit confirmation
+## Release sequence — authorized December 8; remaining dependencies above
 
-1. Freeze and review the exact PR diff from the candidate commit against
-   refreshed `main`. The preview branch has been pushed at `6cb6589`, and Seth
-   verified the mobile keyboard fix, homepage/posts, public demo, and demo-link
-   styling there. Review Vercel's build. With
-   no planner runtime variables the private route should show its unavailable
-   state, not an owner session. Do not mix sibling worktrees or assume the
-   branch is a narrow code-only diff.
-2. After approval of the named Neon `production` branch, check its schema and
-   migration ledger, apply only `001_private_meal_planner` through a separate
-   unpooled migration credential, verify the ledger/checksum, and create/grant
-   the least-privilege runtime role. Do not copy development meals, reset a
-   branch, or restore a historical database over production.
-3. After approval of the named Vercel project and email provider, configure
-   production SMTP, exact trusted origin `https://sethpkendall.com`, and
-   server-only `DATABASE_URL` (production pooled restricted role),
+1. Inspect the existing Vercel project through the pending CLI device login;
+   verify its CMS-backed Preview build and current production settings. The
+   successful Preview status at `1c9bab9` does not itself prove rendered pages.
+2. Configure dedicated SMTP after Seth selects a provider, and verify an actual
+   owner code. The production Neon migration, restricted role, trusted origin,
+   app name, and localhost hardening are already complete and verified; do not
+   copy development meals, reset a branch, or expose the private schema in
+   Neon Data API.
+3. Add only the required production server variables in the existing Vercel
+   project: `DATABASE_URL` (production pooled restricted role),
    `NEON_AUTH_BASE_URL` (production branch), stable
    `NEON_AUTH_COOKIE_SECRET`, `MEAL_PLANNER_OWNER_EMAIL`, and
    `APP_ORIGIN=https://sethpkendall.com`. Preserve existing Contentful variables.
    The management key and unpooled migration URL are **not** app runtime vars.
-4. Review the preview and PR, including a real-CMS build of the whole site and
-   posts. Verify draft/revalidation routes only with their configured secrets;
-   do not infer them from a successful build. Merge or push to `main` only after
-   a separate explicit production approval; Seth confirmed this redeploys the
-   production site.
-5. Verify deployment commit/URL, owner login/save/reload, anonymous and non-owner
-   denial, public demo, homepage/posts, and email delivery. Record actual results.
+4. Confirm the final PR head and merge to `main` under Seth's December 8
+   authorization. This triggers Vercel production deployment. Verify the exact
+   deployment commit/URL, owner login/save/reload, anonymous and non-owner
+   denial, public demo, homepage/posts, and email delivery. Record actual results;
+   check natural expiry later as Seth requested.
 
 **Rollback boundary:** retain the private schema and data. Reassign the domain to
 the last known-good Vercel deployment or revert the application commit, after
@@ -178,9 +193,8 @@ verifying the project-specific rollback mechanism. This rolls back code, **not**
 database writes, email configuration, or owner data. Any database restoration is
 a separate reviewed operation. Do not use the fixture build as a rollback artifact.
 
-No production push, migration, configuration change, or deployment was made for
-this checkpoint. A further preview-branch push can be approved separately from
-production work. The eventual production approval request must name the Vercel
-project and exact Git/deployment actions, production branch,
-email solution, test status, remaining issues, and rollback target; this record
-alone is not that approval.
+The December 8 release work has changed production Neon schema, role, and Auth
+settings, and pushed the feature branch for Preview. It has **not** changed
+Vercel production variables, merged to `main`, or deployed production. Seth's
+December 8 instruction to proceed covers those later production steps; the
+remaining access and email dependencies still need to be completed and verified.
