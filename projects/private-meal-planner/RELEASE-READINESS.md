@@ -1,7 +1,7 @@
 # Private meal planner — release readiness
 
-Provider settings checked November 20, 2026 (UTC); development clear evidence
-updated December 7. This is a preparation record, **not deployment approval**.
+Provider settings checked November 20, 2026 (UTC); development QA evidence
+updated December 8. This is a preparation record, **not deployment approval**.
 Recheck mutable provider settings immediately before an approved release.
 The accepted implementation and archived OpenSpec change remain closed;
 see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
@@ -76,7 +76,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   immediate private-data clear followed by confirmed server sign-out, but the
   transient page is visually jarring. A local fix now shows only **Signing
   out…** during that request; successful navigation and failed-sign-out retry
-  behavior are unchanged. On-device visual retest remains pending.
+  behavior are unchanged. Seth later passed the on-device visual retest below.
 - On November 21, Seth opened the browser-local demo from the signed-out flow
   and confirmed it works with his previous local data still present. This is
   owner-reported development demo-continuity verification; no demo or private
@@ -88,7 +88,11 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   intended revision tombstone. This closes the development confirmed-clear
   gate; the exact date of Seth's in-app action was not recorded. The local-demo
   continuity check above occurred before the clear and was not repeated after it.
-- Expiry and the neutral sign-out transition retest remain pending.
+- On December 8, Seth reported that signing out on his phone showed only
+  **Signing out…** before the email sign-in screen, with no fallback or private
+  data flash. This closes the visual transition retest as an owner-reported
+  development preview pass; an HTTP response was not independently captured.
+  A sign-out pass does not establish natural session expiry.
 - A December 7 local follow-up replaces only the private meal editor's mobile
   draggable sheet with a fixed, scrollable dialog sized to the visual viewport.
   This targets the distinct keyboard obstruction, scroll-dismiss prompt, and
@@ -97,7 +101,7 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
   a simulated keyboard resize, ingredient tap, scroll, full meal flow, demo
   drawer, and mocked 401 expiry behavior. A real Android retest is still
   required; this is not yet an on-device pass. The live owner-session expiry
-  check and sign-out transition retest also remain open.
+  check remains open; the sign-out transition passed as recorded above.
 
 ## Candidate and observed state
 
@@ -124,10 +128,10 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 2. Agree on a production-capable email delivery arrangement and any cost **before**
    configuring it. Production currently uses shared email delivery. Verify an
    actual owner code and effective rate limiting after configuration.
-3. With Seth, finish the still-unrun real-session checks in development:
-   expiry and on-device retest of the neutral sign-out transition. Confirmed
-   clear, cross-tab private-view clearing, the fresh-load signed-out state,
-   and local demo continuity have already passed within their recorded scopes.
+3. With Seth, finish the still-unrun real-session expiry check in development.
+   The neutral sign-out transition, confirmed clear, cross-tab private-view
+   clearing, the fresh-load signed-out state, and local demo continuity have
+   passed within their recorded scopes.
    Automated tests are not substitutes.
    Retest the local mobile dialog follow-up on Android for keyboard obstruction,
    scroll-dismiss, and misdirected taps before production. Browser emulation
