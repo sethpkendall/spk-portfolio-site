@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "test:private": "tsx --test tests/private-planner/*.test.ts",
     "test:browser": "playwright test",
-    "db:migrate": "tsx scripts/migrate-private-planner.ts"
+    "db:migrate": "tsx scripts/migrate-private-planner.ts",
+    "test:punch": "node --import tsx --test projects/life-punch-card/data.test.ts",
+    "qa:punch": "node projects/life-punch-card/qa.mjs"
   },
   "engines": {
     "node": "26.x"
@@ -66,6 +68,8 @@
     "@playwright/test": "^1.65.1",
     "@types/pg": "^8.23.1",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "fake-indexeddb": "^6.2.8",
+    "playwright": "^1.65.1",
     "tsx": "^4.23.15"
   }
 }

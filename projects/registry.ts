@@ -23,30 +23,12 @@ function getProjectCodeFiles(projectId: string, files: string[]): CodeFile[] {
 
 // Dynamically import projects to enable code splitting
 const projects: Record<string, () => Promise<Project>> = {
-  'goal-keeper': async () => {
-    const module = await import('./goal-keeper');
-    
-    // Define all code files for this project
-    const codeFiles = getProjectCodeFiles('goal-keeper', [
-      'index.tsx',
-      'components/SessionPicker.tsx',
-      'components/SessionViewer.tsx',
-      'components/AddGoalModal.tsx',
-      'components/AddSessionModal.tsx',
-      'components/GoalCard.tsx',
-      'components/GoalPicker.tsx',
-      'components/LogEntryForm.tsx',
-      'components/SessionDetails.tsx',
-      'components/SessionTimeline.tsx',
-      'components/ProgressChart.tsx',
-      'components/SessionProgressChart.tsx',
-      'components/PastWeekChart.tsx',
-    ]);
-    
+  'life-punch-card': async () => {
+    const module = await import('./life-punch-card');
     return {
-      metadata: (await import('./goal-keeper/metadata.json')).default as ProjectMetadata,
+      metadata: (await import('./life-punch-card/metadata.json')).default as ProjectMetadata,
       Component: module.default,
-      codeFiles,
+      codeFiles: getProjectCodeFiles('life-punch-card', ['index.tsx', 'data.ts', 'example.ts', 'style.css']),
     };
   },
   'meal-planner': async () => {
