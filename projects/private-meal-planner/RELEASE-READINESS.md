@@ -31,9 +31,10 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 - Set the production Auth trusted domain to exactly
   `https://sethpkendall.com`, named the app **Private Meal Planner**, and
   disabled localhost access. The production email provider still reports
-  Neon's shared testing sender. Dedicated SMTP and Vercel production variables
-  are **not configured**. Vercel CLI device authorization and Seth's SMTP
-  choice are pending; no production deployment has occurred.
+  Neon's shared sender. On December 9, Seth explicitly accepted its delivery
+  limits and reliability for this personal app; dedicated SMTP is not a launch
+  requirement. Vercel production variables are **not configured**; no
+  production deployment has occurred.
 
 ## Preview QA checkpoint — November 19–20
 
@@ -156,9 +157,9 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
    production-only server variables using the production pooled restricted
    role and branch-matched Auth URL. No migration credential or management key
    belongs in Vercel runtime.
-2. Select and configure a dedicated email provider without unapproved spend.
-   Verify actual owner-code delivery. Neon currently uses its shared testing
-   sender; do not mistake that for a configured production SMTP service.
+2. Keep Neon's shared email sender for launch, per Seth's December 9 choice.
+   Verify actual owner-code delivery after deployment; revisit dedicated SMTP
+   only if the shared sender proves inadequate.
 3. Complete genuine CMS-backed Preview review and merge the final PR head to
    `main` under Seth's December 8 authorization, then verify the deployment,
    owner login/save/reload, anonymous/non-owner denial, public demo, and posts.
@@ -170,8 +171,8 @@ see [VERIFICATION](VERIFICATION.md) for their earlier evidence.
 1. Inspect the existing Vercel project through the pending CLI device login;
    verify its CMS-backed Preview build and current production settings. The
    successful Preview status at `1c9bab9` does not itself prove rendered pages.
-2. Configure dedicated SMTP after Seth selects a provider, and verify an actual
-   owner code. The production Neon migration, restricted role, trusted origin,
+2. Retain Neon's shared sender and verify an actual owner code after deployment.
+   The production Neon migration, restricted role, trusted origin,
    app name, and localhost hardening are already complete and verified; do not
    copy development meals, reset a branch, or expose the private schema in
    Neon Data API.
@@ -197,4 +198,4 @@ The December 8 release work has changed production Neon schema, role, and Auth
 settings, and pushed the feature branch for Preview. It has **not** changed
 Vercel production variables, merged to `main`, or deployed production. Seth's
 December 8 instruction to proceed covers those later production steps; the
-remaining access and email dependencies still need to be completed and verified.
+remaining Vercel access and runtime configuration need to be completed and verified.
