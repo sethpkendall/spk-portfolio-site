@@ -1,6 +1,7 @@
 "use client";
 
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useState } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import {
   Dialog,
@@ -23,6 +24,7 @@ type ResponsiveMealDialogProps = {
   title: string;
   description?: string;
   children: ReactNode;
+  mobileMode?: "drawer" | "fixed";
 };
 
 export default function ResponsiveMealDialog({
@@ -31,8 +33,32 @@ export default function ResponsiveMealDialog({
   title,
   description,
   children,
+  mobileMode = "drawer",
 }: ResponsiveMealDialogProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const [viewport, setViewport] = useState<{ top: number; height: number }>();
+
+  useEffect(() => {
+    if (!open || mobileMode !== "fixed") {
+      setViewport(undefined);
+      return;
+    }
+    const visual = window.visualViewport;
+    const update = () =>
+      setViewport({
+        top: visual?.offsetTop ?? 0,
+        height: visual?.height ?? window.innerHeight,
+      });
+    update();
+    visual?.addEventListener("resize", update);
+    visual?.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      visual?.removeEventListener("resize", update);
+      visual?.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [open, mobileMode]);
 
   if (isDesktop) {
     return (
@@ -48,8 +74,45 @@ export default function ResponsiveMealDialog({
     );
   }
 
+  if (mobileMode === "fixed") {
+    return (
+      <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/80" />
+          <DialogPrimitive.Content
+            className="fixed left-0 z-50 flex w-full flex-col overflow-hidden bg-white shadow-lg"
+            style={{
+              top: viewport?.top ?? 0,
+              height: viewport?.height ?? "100dvh",
+            }}
+          >
+            <div className="flex items-start justify-between gap-4 border-b p-4">
+              <div>
+                <DialogPrimitive.Title className="text-lg font-semibold">
+                  {title}
+                </DialogPrimitive.Title>
+                <DialogPrimitive.Description className="text-sm text-slate-600">
+                  {description || "Meal details"}
+                </DialogPrimitive.Description>
+              </div>
+              <DialogPrimitive.Close
+                className="rounded p-2 text-sm focus-visible:outline focus-visible:outline-2"
+                aria-label="Close meal form"
+              >
+                Close
+              </DialogPrimitive.Close>
+            </div>
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {children}
+            </div>
+          </DialogPrimitive.Content>
+        </DialogPrimitive.Portal>
+      </DialogPrimitive.Root>
+    );
+  }
+
   return (
-    <Drawer open={open} onOpenChange={onOpenChange} fixed>
+    <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent className="max-h-[92vh] bg-white">
         <DrawerHeader>
           <DrawerTitle>{title}</DrawerTitle>
